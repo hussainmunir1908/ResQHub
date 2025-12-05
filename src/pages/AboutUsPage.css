@@ -1,0 +1,268 @@
+/* --- Global & Typography --- */
+.about-us-body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8F9FA;
+    color: #343a40;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.about-us-page {
+    overflow-x: hidden;
+}
+
+.about-us-page h1, .about-us-page h2, .about-us-page h3 {
+    font-family: 'Geologica', sans-serif;
+    font-weight: 700;
+}
+
+/* --- Header --- */
+.about-us-page .header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem clamp(1rem, 5vw, 5rem);
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.about-us-page .logo {
+    width: clamp(150px, 20vw, 200px);
+}
+
+.about-us-page .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.about-us-page .nav-links a {
+    text-decoration: none;
+    color: #495057;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.about-us-page .nav-links a:hover {
+    color: #4962BF;
+}
+
+.about-us-page .login-btn {
+    padding: 0.7rem 1.5rem;
+    background-color: #4962BF;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-us-page .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(73, 98, 191, 0.4);
+}
+
+/* --- General Section Styling --- */
+.about-us-page section {
+    padding: clamp(3rem, 10vh, 6rem) clamp(1rem, 5vw, 5rem);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- About Section --- */
+.about-us-page .about-section {
+    text-align: center;
+}
+
+.about-us-page .about-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: #4962BF;
+    margin-bottom: 1rem;
+}
+
+.about-us-page .about-description {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: #6c757d;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* --- Vision & Mission Section --- */
+.about-us-page .vision-mission-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-us-page .section-subheading {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: #343a40;
+    margin-bottom: 1.5rem;
+}
+
+.about-us-page .vision-box {
+    background: linear-gradient(135deg, #4962BF, #6079d8);
+    color: white;
+    padding: 3rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(73, 98, 191, 0.3);
+    position: relative; /* Needed for pseudo-element positioning */
+    overflow: hidden; /* Ensures the pseudo-element border is contained */
+}
+
+.about-us-page .vision-box::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 20px; /* Slightly larger than parent to cover edges */
+    background: conic-gradient(
+        #4962BF 0%,
+        #6079d8 20%,
+        #4CAF50 40%, /* Green */
+        #FFC107 60%, /* Amber */
+        #E91E63 80%, /* Pink */
+        #4962BF 100%
+    );
+    background-size: 200% 200%;
+    z-index: -1; /* Behind the content */
+    animation: border-animate 8s linear infinite;
+}
+
+@keyframes border-animate {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 200%; }
+}
+
+.about-us-page .vision-box p {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+.about-us-page .mission-container p {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: #495057;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Team Section --- */
+.about-us-page .team-section {
+    text-align: center;
+}
+
+.about-us-page .team-heading {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: #343a40;
+    margin-bottom: 4rem;
+}
+
+.about-us-page .team-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.about-us-page .team-member-card {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-us-page .team-member-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.about-us-page .team-member-image {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 1.5rem auto;
+    border: 5px solid #4962BF;
+}
+
+.about-us-page .team-member-name {
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    color: #343a40;
+    margin-bottom: 0.5rem;
+}
+
+.about-us-page .team-member-role {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    color: #6c757d;
+}
+
+/* --- Footer --- */
+.about-us-page .footer {
+    background-color: #343a40;
+    color: #adb5bd;
+    padding: 4rem clamp(1rem, 5vw, 5rem) 2rem;
+}
+
+.about-us-page .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.about-us-page .footer-section h3 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-us-page .footer-section p, .about-us-page .footer-section a {
+    color: #ced4da;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.8rem;
+    transition: color 0.3s ease;
+}
+
+.about-us-page .footer-section a:hover {
+    color: #4962BF;
+}
+
+.about-us-page .footer-bottom {
+    border-top: 1px solid #495057;
+    padding-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .about-us-page .vision-mission-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-us-page .header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .about-us-page .nav-links {
+        gap: 1.5rem;
+    }
+    .about-us-page .login-btn {
+        width: 100%;
+    }
+}

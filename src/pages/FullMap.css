@@ -1,0 +1,361 @@
+.fullmap-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Header */
+.fullmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.fullmap-header-left {
+  flex: 1;
+}
+
+.fullmap-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: #4962BF;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fullmap-back-btn:hover {
+  background-color: #3d4f9f;
+  transform: translateX(-2px);
+}
+
+.fullmap-back-btn svg {
+  flex-shrink: 0;
+}
+
+.fullmap-page-title {
+  font-family: 'Geologica', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.fullmap-header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.fullmap-logo {
+  height: 40px;
+  width: auto;
+}
+
+.fullmap-header-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fullmap-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #4962BF;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  position: relative;
+}
+
+.fullmap-user-status-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  background-color: #10b981;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+/* Main Content */
+.fullmap-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Left Sidebar */
+.fullmap-sidebar {
+  width: 280px;
+  background-color: #ffffff;
+  padding: 1.5rem;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+}
+
+.fullmap-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: #4962BF;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.fullmap-filter-btn:hover {
+  background-color: #3d4f9f;
+}
+
+.fullmap-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fullmap-legend-title {
+  font-family: 'Geologica', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.fullmap-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.fullmap-legend-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fullmap-legend-icon.active {
+  color: #dc2626;
+}
+
+.fullmap-legend-icon.resolved {
+  color: #2563eb;
+}
+
+.fullmap-filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fullmap-filter-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.fullmap-filter-select {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #f9fafb;
+  font-size: 0.9rem;
+  color: #333;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.fullmap-filter-select:focus {
+  border-color: #4962BF;
+  background-color: white;
+}
+
+/* Map Container */
+.fullmap-main {
+  flex: 1;
+  position: relative;
+  background-color: #e5e7eb;
+}
+
+.fullmap-loading,
+.fullmap-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  color: #666;
+  font-size: 1rem;
+}
+
+.fullmap-error {
+  color: #dc2626;
+}
+
+/* InfoWindow Overlay */
+.fullmap-info-overlay {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.fullmap-info-card {
+  min-width: 280px;
+  max-width: 320px;
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  pointer-events: auto;
+  position: relative;
+}
+
+.fullmap-info-title {
+  font-family: 'Geologica', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 0.25rem 0;
+}
+
+.fullmap-info-location {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0 0 1rem 0;
+}
+
+.fullmap-info-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.fullmap-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.fullmap-info-label {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.fullmap-info-value {
+  color: #111827;
+  font-weight: 600;
+}
+
+.fullmap-view-details-btn {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  background-color: #4962BF;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.fullmap-view-details-btn:hover {
+  background-color: #3d4f9f;
+}
+
+.fullmap-info-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #999;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.fullmap-info-close:hover {
+  color: #333;
+}
+
+/* Footer */
+.fullmap-footer {
+  padding: 1.5rem;
+  text-align: center;
+  background-color: #ffffff;
+  color: #666;
+  font-size: 0.9rem;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .fullmap-sidebar {
+    width: 100%;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    max-height: calc(100vh - 120px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .fullmap-header {
+    padding: 1rem;
+  }
+
+  .fullmap-logo {
+    height: 30px;
+  }
+}
+
