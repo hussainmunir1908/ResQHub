@@ -233,7 +233,7 @@
 .incident-card.severity-high,
 .incident-card.severity-medium,
 .incident-card.severity-low {
-  background-color: #F4F2F2;
+  background-color: #ffffff;
 }
 
 .incident-card:hover {
@@ -1333,6 +1333,7 @@
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   }
 }
+
 
 
 
