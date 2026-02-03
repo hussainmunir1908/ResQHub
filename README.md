@@ -1,16 +1,54 @@
-# React + Vite
+# ResQHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ResQHub is a modern web application designed to facilitate emergency response and coordination. Built with React and Vite, it leverages real-time data and mapping technologies to streamline rescue operations.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Real-time Mapping**: Integrated with `@react-google-maps/api` for precise location tracking.
+- **Backend Service**: Powered by **Supabase** for secure authentication and real-time database capabilities.
+- **Modern UI**: Styled with `framer-motion` for smooth animations and a responsive design.
+- **Fast Development**: Built on top of **Vite** for lightning-fast HMR and building.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend**: React, React Router DOM
+- **Build Tool**: Vite
+- **Database & Auth**: Supabase
+- **Maps**: Google Maps API
+- **Styling/Animation**: Framer Motion
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+Ensure you have Node.js installed on your machine.
+
+### Installation
+
+1.  Clone the repository:
+    ```bash
+    git clone https://github.com/hussainmunir1908/ResQHub.git
+    ```
+
+2.  Navigate to the project directory:
+    ```bash
+    cd ResQHub
+    ```
+
+3.  Install dependencies:
+    ```bash
+    npm install
+    ```
+
+4.  Start the development server:
+    ```bash
+    npm run dev
+    ```
+
+## Configuration
+
+Create a `.env` file in the root directory and add your environment variables (e.g., Supabase URL, Anon Key, Google Maps API Key).
+
+## License
+
+[MIT](https://choosealicense.com/licenses/mit/)
